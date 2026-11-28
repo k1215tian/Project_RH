@@ -46,9 +46,10 @@
         'base',
         'product',
         'purchase',
+        'purchase_stock',
         'stock',
         'account',
-    #    'account_asset',
+        'om_account_asset',
     ],
     'data': [
         # Security

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_form_inherit_assets" model="ir.ui.view">
+        <field name="name">stock.picking.form.assets</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Assets" invisible="not asset_ids">
+                    <field name="asset_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="category_id"/>
+                            <field name="serial_number"/>
+                            <field name="model_number"/>
+                            <field name="value"/>
+                            <field name="stock_move_line_id"/>
+                            <field name="asset_data_status"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

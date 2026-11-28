@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_inherit_asset" model="ir.ui.view">
+        <field name="name">purchase.order.form.asset</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="is_po_asset"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="after">
+                <field name="is_po_asset" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//field[@name='product_id']" position="after">
+                <field name="is_po_asset" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//notebook" position="inside">
+                <page string="Assets" invisible="not is_po_asset">
+                    <field name="asset_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="serial_number"/>
+                            <field name="model_number"/>
+                            <field name="stock_picking_id"/>
+                            <field name="value"/>
+                            <field name="asset_data_status"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Assets" invisible="not is_po_asset">
+                    <field name="asset_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="category_id"/>
+                            <field name="serial_number"/>
+                            <field name="model_number"/>
+                            <field name="value"/>
+                            <field name="stock_picking_id"/>
+                            <field name="asset_data_status"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
