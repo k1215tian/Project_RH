@@ -49,22 +49,25 @@
         'purchase_stock',
         'stock',
         'account',
+        'hr',
         'om_account_asset',
     ],
     'data': [
         # Security
         'security/asset_security.xml',
         'security/ir.model.access.csv',
-
         # Master Data & Sequence
         'data/product_category.xml',
         'data/asset_sequence.xml',
-
         # Views
+        'views/product_category_views.xml',
         'views/purchase_order_views.xml',
         'views/stock_picking_views.xml',
         'views/account_move_views.xml',
         'views/account_asset_views.xml',
+        'views/account_asset_log_views.xml',
+        'views/account_asset_dashboard_views.xml',
+        'views/account_asset_analysis_views.xml',
     ],
     'test': [
         'tests/test_asset_integration.py',

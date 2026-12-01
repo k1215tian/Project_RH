@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_asset_dashboard_graph" model="ir.ui.view">
+        <field name="name">account.asset.dashboard.graph</field>
+        <field name="model">account.asset.asset</field>
+        <field name="arch" type="xml">
+            <graph string="Asset Value by Type" type="bar">
+                <field name="purchase_product_category_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_account_asset_dashboard_pivot" model="ir.ui.view">
+        <field name="name">account.asset.dashboard.pivot</field>
+        <field name="model">account.asset.asset</field>
+        <field name="arch" type="xml">
+            <pivot string="Asset Summary">
+                <field name="purchase_product_category_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_account_asset_dashboard_list" model="ir.ui.view">
+        <field name="name">account.asset.dashboard.list</field>
+        <field name="model">account.asset.asset</field>
+        <field name="arch" type="xml">
+            <list string="Asset Dashboard" create="false" edit="false" delete="false">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="purchase_product_category_id" string="Asset Type"/>
+                <field name="date"/>
+                <field name="partner_id" string="Vendor"/>
+                <field name="invoice_id"/>
+                <field name="value" sum="Gross Value"/>
+                <field name="value_residual" sum="Residual Value"/>
+                <field name="responsible_id" string="Borrower"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_account_asset_dashboard_search" model="ir.ui.view">
+        <field name="name">account.asset.dashboard.search</field>
+        <field name="model">account.asset.asset</field>
+        <field name="arch" type="xml">
+            <search string="Asset Dashboard">
+                <field name="name" string="Asset"/>
+                <field name="code"/>
+                <field name="purchase_product_category_id" string="Asset Type"/>
+                <field name="responsible_id" string="Borrower"/>
+                <filter string="Tangible Assets" name="tangible_assets"
+                        domain="[('purchase_product_category_code', '=', 'TANGIBLE')]"/>
+                <filter string="Intangible Assets" name="intangible_assets"
+                        domain="[('purchase_product_category_code', '=', 'INTANGIBLE')]"/>
+                <filter string="Active" name="active_assets" domain="[('state', 'in', ('draft', 'open'))]"/>
+                <filter string="Disposed" name="disposed_assets" domain="[('disposal_date', '!=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Asset Type" name="group_by_purchase_category" domain="[]"
+                            context="{'group_by': 'purchase_product_category_id'}"/>
+                    <filter string="Status" name="group_by_state" domain="[]"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="Purchase Date" name="group_by_date" domain="[]"
+                            context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_account_asset_dashboard" model="ir.actions.act_window">
+        <field name="name">Asset Dashboard</field>
+        <field name="res_model">account.asset.asset</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="search_view_id" ref="view_account_asset_dashboard_search"/>
+        <field name="domain">[
+            ('category_id.type', '=', 'purchase'),
+            ('purchase_product_category_code', 'in', ['TANGIBLE', 'INTANGIBLE'])
+        ]</field>
+        <field name="context">{'search_default_group_by_purchase_category': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No tangible or intangible assets found.</p>
+            <p>Assets appear here after their vendor bills are posted.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_account_asset_dashboard"
+              name="Asset Dashboard"
+              parent="account.menu_finance_reports"
+              action="action_account_asset_dashboard"
+              sequence="4"
+              groups="account.group_account_readonly,account.group_account_invoice"/>
+
+</odoo>

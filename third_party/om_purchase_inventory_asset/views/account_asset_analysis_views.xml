@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_asset_asset_report_pivot_purchase_type" model="ir.ui.view">
+        <field name="name">asset.asset.report.pivot.purchase.type</field>
+        <field name="model">asset.asset.report</field>
+        <field name="inherit_id" ref="om_account_asset.action_account_asset_report_pivot"/>
+        <field name="arch" type="xml">
+            <xpath expr="//pivot/field[@name='asset_category_id']" position="after">
+                <field name="purchase_product_category_id" type="row"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_asset_asset_report_graph_purchase_type" model="ir.ui.view">
+        <field name="name">asset.asset.report.graph.purchase.type</field>
+        <field name="model">asset.asset.report</field>
+        <field name="inherit_id" ref="om_account_asset.action_account_asset_report_graph"/>
+        <field name="arch" type="xml">
+            <xpath expr="//graph/field[@name='asset_category_id']" position="after">
+                <field name="purchase_product_category_id" type="row"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_asset_asset_report_search_purchase_type" model="ir.ui.view">
+        <field name="name">asset.asset.report.search.purchase.type</field>
+        <field name="model">asset.asset.report</field>
+        <field name="inherit_id" ref="om_account_asset.view_asset_asset_report_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='asset_category_id']" position="after">
+                <field name="purchase_product_category_id" string="Purchase Asset Type"/>
+                <field name="responsible_id" string="Borrower"/>
+            </xpath>
+            <xpath expr="//search/group[@expand='1']" position="inside">
+                <filter string="Purchase Asset Type" name="purchase_asset_type" domain="[]"
+                        context="{'group_by': 'purchase_product_category_id'}"/>
+                <filter string="Borrower" name="borrower" domain="[]"
+                        context="{'group_by': 'responsible_id'}"/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <filter string="Tangible Assets" name="tangible_assets"
+                        domain="[('purchase_product_category_id.code', '=', 'TANGIBLE')]"/>
+                <filter string="Intangible Assets" name="intangible_assets"
+                        domain="[('purchase_product_category_id.code', '=', 'INTANGIBLE')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

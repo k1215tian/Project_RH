@@ -1,15 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="purchase_asset_order_action" model="ir.actions.act_window">
+        <field name="name">Purchase Assets</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,kanban,form,pivot,graph,calendar,activity</field>
+        <field name="search_view_id" ref="purchase.purchase_order_view_search"/>
+        <field name="domain">[('is_po_asset', '=', True)]</field>
+        <field name="context">{'default_is_po_asset': True}</field>
+    </record>
+
+    <menuitem id="menu_purchase_asset_orders"
+              name="Purchase Assets"
+              parent="purchase.menu_procurement_management"
+              action="purchase_asset_order_action"
+              sequence="7"/>
+
     <record id="purchase_order_form_inherit_asset" model="ir.ui.view">
         <field name="name">purchase.order.form.asset</field>
         <field name="model">purchase.order</field>
         <field name="inherit_id" ref="purchase.purchase_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='partner_ref']" position="after">
-                <field name="is_po_asset"/>
+                <field name="is_po_asset" readonly="1" invisible="not is_po_asset"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="after">
-                <field name="is_po_asset" optional="show"/>
+                <field name="is_po_asset" optional="show" column_invisible="1"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/form//field[@name='product_id']" position="after">
                 <field name="is_po_asset" readonly="1"/>

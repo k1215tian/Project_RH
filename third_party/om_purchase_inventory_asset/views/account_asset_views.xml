@@ -24,6 +24,21 @@
                 <field name="asset_data_status"/>
                 <field name="location_id"/>
                 <field name="custodian_id"/>
+                <field name="responsible_id"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="History">
+                    <field name="log_ids" readonly="1">
+                        <list create="false" edit="false" delete="false">
+                            <field name="log_date"/>
+                            <field name="name"/>
+                            <field name="event_type"/>
+                            <field name="user_id"/>
+                            <field name="responsible_id"/>
+                            <field name="details"/>
+                        </list>
+                    </field>
+                </page>
             </xpath>
         </field>
     </record>
